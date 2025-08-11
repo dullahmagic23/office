@@ -83,8 +83,8 @@
 <script setup>
 import { useForm } from '@inertiajs/vue3';
 import { defineProps, computed } from 'vue';
-import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.vue';
-import InputError from '@/components/InputError.vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import InputError from '@/Components/InputError.vue';
 import { formatTZS } from '@/utils.js';
 
 const props = defineProps({

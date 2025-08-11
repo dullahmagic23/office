@@ -1,5 +1,5 @@
 <script setup>
-import DocumentManager from '@/components/DocumentManager.vue';
+import DocumentManager from '@/Components/DocumentManager.vue';
 import { usePage } from '@inertiajs/vue3';
 
 const props = defineProps({

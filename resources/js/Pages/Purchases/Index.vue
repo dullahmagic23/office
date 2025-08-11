@@ -104,8 +104,8 @@
 
 <script setup>
 import { Link, router } from '@inertiajs/vue3';
-import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.vue';
-import Pagination from '@/components/Pagination.vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import Pagination from '@/Components/Pagination.vue';
 import { formatTZS } from '@/utils.js';
 
 const props = defineProps({

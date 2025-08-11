@@ -1,115 +1,321 @@
 <template>
   <AuthenticatedLayout>
     <template #header>
-  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 sticky top-0 z-30 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-b border-gray-200 dark:border-gray-800 pb-2 shadow-sm">
-        <div class="flex items-center gap-3">
-          <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-          </svg>
-          <div>
-            <h1 class="text-3xl font-extrabold text-gray-900 dark:text-gray-100 tracking-tight">BI Dashboard</h1>
-            <p class="text-gray-500 dark:text-gray-300 mt-1 text-sm">Comprehensive analytics and insights for your print business</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-4">
-          <select v-model="selectedPeriod" @change="updatePeriod" class="border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-100">
-            <option value="week">This Week</option>
-            <option value="month">This Month</option>
-            <option value="quarter">This Quarter</option>
-            <option value="year">This Year</option>
-          </select>
-          <button @click="refreshData" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-800 transition focus:ring-2 focus:ring-blue-400 dark:focus:ring-blue-900">Refresh</button>
-        </div>
-      </div>
+      
     </template>
 
-  <div class="py-8 max-w-7xl mx-auto mt-0">
+  <div class="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto -mt-12">
+    <div class="bg-gradient-to-r from-purple-600 to-indigo-600 -mx-4 px-4 py-6 sm:px-6 lg:px-8 mt-6">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div class="flex-1">
+              <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">Business Intelligence</h1>
+              <p class="text-purple-100 mt-2 text-sm md:text-base">Analytics and Performance Metrics</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <select 
+                v-model="selectedPeriod" 
+                @change="updatePeriod" 
+                class="appearance-none bg-white/10 text-white px-4 py-2 rounded-lg text-sm font-medium border border-white/20 hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors duration-200"
+              >
+                <option value="week" class="text-gray-900">This Week</option>
+                <option value="month" class="text-gray-900">This Month</option>
+                <option value="quarter" class="text-gray-900">This Quarter</option>
+                <option value="year" class="text-gray-900">This Year</option>
+              </select>
+              <button 
+                @click="refreshData" 
+                class="inline-flex items-center px-4 py-2 bg-white text-sm font-medium rounded-lg text-purple-600 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-white/50 transition-colors duration-200"
+              >
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                Refresh Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
       <!-- Live Metrics Cards -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <BICard accent="blue" class="hover:shadow-lg transition-shadow duration-200">
-          <div class="flex items-center gap-4">
-            <div class="p-3 bg-gradient-to-br from-blue-100 to-blue-300 dark:from-blue-900 dark:to-blue-700 rounded-full shadow-inner">
-              <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-              </svg>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 mt-6">
+        <!-- Orders Today Card -->
+        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white relative overflow-hidden group hover:shadow-lg transition-all duration-200 cursor-pointer">
+          <div class="absolute right-0 top-0 -mt-4 -mr-16 opacity-30 transition-all duration-200 group-hover:opacity-40">
+            <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <div class="relative">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-medium text-blue-100">Orders Today</p>
+              <span class="flex items-center text-xs bg-blue-400/20 text-blue-100 rounded-full px-2 py-1">
+                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                24h
+              </span>
             </div>
-            <div>
-              <p class="text-xs uppercase tracking-wide text-blue-500 font-semibold">Orders Today</p>
-              <p class="text-3xl font-bold text-blue-900 animate-pulse">{{ liveMetrics.metrics?.orders_today || 0 }}</p>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold">{{ liveMetrics.metrics?.orders_today || 0 }}</span>
+              <span class="text-sm text-blue-200">orders</span>
+            </div>
+            <div class="mt-4 h-1 bg-blue-400/20 rounded-full overflow-hidden">
+              <div class="h-1 bg-white" :style="{ width: Math.min((liveMetrics.metrics?.orders_today || 0) / 100 * 100, 100) + '%' }"></div>
             </div>
           </div>
-        </BICard>
-        <BICard accent="green" class="hover:shadow-lg transition-shadow duration-200">
-          <div class="flex items-center gap-4">
-            <div class="p-3 bg-gradient-to-br from-green-100 to-green-300 dark:from-green-900 dark:to-green-700 rounded-full shadow-inner">
-              <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm0 10c-4.418 0-8-1.79-8-4V6a2 2 0 012-2h12a2 2 0 012 2v8c0 2.21-3.582 4-8 4z"/>
-              </svg>
+        </div>
+        <!-- Revenue Today Card -->
+        <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl p-6 text-white relative overflow-hidden group hover:shadow-lg transition-all duration-200 cursor-pointer">
+          <div class="absolute right-0 top-0 -mt-4 -mr-16 opacity-30 transition-all duration-200 group-hover:opacity-40">
+            <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3zm0 10c-4.418 0-8-1.79-8-4V6a2 2 0 012-2h12a2 2 0 012 2v8c0 2.21-3.582 4-8 4z"/>
+            </svg>
+          </div>
+          <div class="relative">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-medium text-emerald-100">Revenue Today</p>
+              <span class="flex items-center text-xs bg-emerald-400/20 text-emerald-100 rounded-full px-2 py-1">
+                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                24h
+              </span>
             </div>
-            <div>
-              <p class="text-xs uppercase tracking-wide text-green-500 font-semibold">Revenue Today</p>
-              <p class="text-3xl font-bold text-green-900 animate-pulse">{{ formatTZS(liveMetrics.metrics?.revenue_today || 0) }}</p>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl font-bold">{{ formatTZS(liveMetrics.metrics?.revenue_today || 0) }}</span>
+            </div>
+            <div class="mt-4 h-1 bg-emerald-400/20 rounded-full overflow-hidden">
+              <div class="h-1 bg-white" :style="{ width: Math.min((liveMetrics.metrics?.revenue_today || 0) / 1000000 * 100, 100) + '%' }"></div>
             </div>
           </div>
-        </BICard>
-        <BICard accent="yellow" class="hover:shadow-lg transition-shadow duration-200">
-          <div class="flex items-center gap-4">
-            <div class="p-3 bg-gradient-to-br from-yellow-100 to-yellow-300 dark:from-yellow-900 dark:to-yellow-700 rounded-full shadow-inner">
-              <svg class="w-7 h-7 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-              </svg>
+        </div>
+
+        <!-- Pending Orders Card -->
+        <div class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl p-6 text-white relative overflow-hidden group hover:shadow-lg transition-all duration-200 cursor-pointer">
+          <div class="absolute right-0 top-0 -mt-4 -mr-16 opacity-30 transition-all duration-200 group-hover:opacity-40">
+            <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div class="relative">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-medium text-amber-100">Pending Orders</p>
+              <span class="flex items-center text-xs bg-amber-400/20 text-amber-100 rounded-full px-2 py-1">
+                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Active
+              </span>
             </div>
-            <div>
-              <p class="text-xs uppercase tracking-wide text-yellow-500 font-semibold">Pending Orders</p>
-              <p class="text-3xl font-bold text-yellow-900 animate-pulse">{{ liveMetrics.metrics?.pending_orders || 0 }}</p>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold">{{ liveMetrics.metrics?.pending_orders || 0 }}</span>
+              <span class="text-sm text-amber-200">orders</span>
+            </div>
+            <div class="mt-4 h-1 bg-amber-400/20 rounded-full overflow-hidden">
+              <div class="h-1 bg-white" :style="{ width: Math.min((liveMetrics.metrics?.pending_orders || 0) / 50 * 100, 100) + '%' }"></div>
             </div>
           </div>
-        </BICard>
-        <BICard accent="red" class="hover:shadow-lg transition-shadow duration-200">
-          <div class="flex items-center gap-4">
-            <div class="p-3 bg-gradient-to-br from-red-100 to-red-300 dark:from-red-900 dark:to-red-700 rounded-full shadow-inner">
-              <svg class="w-7 h-7 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
-              </svg>
+        </div>
+
+        <!-- Overdue Payments Card -->
+        <div class="bg-gradient-to-br from-rose-500 to-rose-600 rounded-xl p-6 text-white relative overflow-hidden group hover:shadow-lg transition-all duration-200 cursor-pointer">
+          <div class="absolute right-0 top-0 -mt-4 -mr-16 opacity-30 transition-all duration-200 group-hover:opacity-40">
+            <svg class="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+            </svg>
+          </div>
+          <div class="relative">
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-sm font-medium text-rose-100">Overdue Payments</p>
+              <span class="flex items-center text-xs bg-rose-400/20 text-rose-100 rounded-full px-2 py-1">
+                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Attention
+              </span>
             </div>
-            <div>
-              <p class="text-xs uppercase tracking-wide text-red-500 font-semibold">Overdue Payments</p>
-              <p class="text-3xl font-bold text-red-900 animate-pulse">{{ liveMetrics.metrics?.overdue_payments || 0 }}</p>
+            <div class="flex items-baseline gap-2">
+              <span class="text-3xl font-bold">{{ liveMetrics.metrics?.overdue_payments || 0 }}</span>
+              <span class="text-sm text-rose-200">payments</span>
+            </div>
+            <div class="mt-4 h-1 bg-rose-400/20 rounded-full overflow-hidden">
+              <div class="h-1 bg-white" :style="{ width: Math.min((liveMetrics.metrics?.overdue_payments || 0) / 20 * 100, 100) + '%' }"></div>
             </div>
           </div>
-        </BICard>
+        </div>
       </div>
 
       <!-- Alerts Section -->
-  <BICard v-if="flatAlerts.length" class="mb-8">
-        <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
-          <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
-          </svg>
-          Alerts
-        </h2>
-        <div class="space-y-3">
-          <div v-for="alert in flatAlerts" :key="alert.id || alert.timestamp" :class="['flex items-start p-3 rounded-lg border-l-4', getAlertContainerClass(alert.level), 'dark:bg-gray-900 dark:border-gray-800']">
-            <div class="flex-shrink-0 mt-1">
-              <svg v-if="alert.level === 'critical'" class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
-              <svg v-else-if="alert.level === 'warning'" class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <svg v-else class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-            </div>
-            <div class="ml-3">
-              <p class="text-sm font-medium flex items-center gap-2" :class="[getAlertTextColor(alert.level), 'dark:text-gray-200']">
-                {{ alert.message }}
-                <span class="inline-block bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-300 text-xs px-2 py-0.5 rounded ml-2">{{ formatDate(alert.timestamp) }}</span>
-              </p>
+      <div v-if="flatAlerts.length" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 mb-6 overflow-hidden">
+        <div class="border-b border-gray-100 dark:border-gray-700 p-4 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+            </svg>
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">System Alerts</h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200">
+            {{ flatAlerts.length }} Active
+          </span>
+        </div>
+        <div class="divide-y divide-gray-100 dark:divide-gray-700">
+          <div 
+            v-for="alert in flatAlerts" 
+            :key="alert.id || alert.timestamp" 
+            class="p-4 transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+          >
+            <div class="flex items-start space-x-3">
+              <div class="flex-shrink-0">
+                <span :class="[
+                  'inline-flex items-center justify-center w-8 h-8 rounded-full',
+                  {
+                    'bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-300': alert.level === 'critical',
+                    'bg-yellow-100 text-yellow-600 dark:bg-yellow-900 dark:text-yellow-300': alert.level === 'warning',
+                    'bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300': alert.level === 'info'
+                  }
+                ]">
+                  <svg v-if="alert.level === 'critical'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                  </svg>
+                  <svg v-else-if="alert.level === 'warning'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-medium text-gray-900 dark:text-white">
+                  {{ alert.message }}
+                </div>
+                <div class="mt-1 flex items-center gap-4">
+                  <span :class="[
+                    'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
+                    {
+                      'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200': alert.level === 'critical',
+                      'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200': alert.level === 'warning',
+                      'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200': alert.level === 'info'
+                    }
+                  ]">
+                    {{ alert.level }}
+                  </span>
+                  <span class="text-xs text-gray-500 dark:text-gray-400">
+                    {{ formatDate(alert.timestamp) }}
+                  </span>
+                </div>
+              </div>
+              <div class="flex-shrink-0">
+                <button class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300">
+                  <span class="sr-only">Dismiss</span>
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </BICard>
-  <BICard v-else class="mb-8 text-center text-gray-400 dark:text-gray-500">
-  <div class="py-8 flex flex-col items-center">
-          <svg class="mx-auto w-10 h-10 mb-2 text-gray-300 dark:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
-          <div>No alerts at this time.</div>
+      </div>
+      <div v-else class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 mb-6">
+        <div class="text-center">
+          <svg class="mx-auto h-12 w-12 text-gray-300 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">No Active Alerts</h3>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            All systems are operating normally.
+          </p>
         </div>
-      </BICard>
+      </div>
+
+      <!-- Activity Feed -->
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 mb-6 overflow-hidden">
+        <div class="border-b border-gray-100 dark:border-gray-700 p-4 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Recent Activity</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300">
+              <span class="sr-only">Filter</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+              </svg>
+            </button>
+            <button class="text-gray-400 hover:text-gray-500 dark:hover:text-gray-300">
+              <span class="sr-only">Refresh</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="divide-y divide-gray-100 dark:divide-gray-700">
+          <div 
+            v-for="activity in activities" 
+            :key="activity.id" 
+            class="p-4 transition-colors duration-200 hover:bg-gray-50 dark:hover:bg-gray-700/50"
+          >
+            <div class="flex items-start space-x-4">
+              <div class="flex-shrink-0">
+                <span :class="[
+                  'inline-flex items-center justify-center w-10 h-10 rounded-full',
+                  {
+                    'bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-300': activity.type === 'order',
+                    'bg-green-100 text-green-600 dark:bg-green-900 dark:text-green-300': activity.type === 'payment',
+                    'bg-purple-100 text-purple-600 dark:bg-purple-900 dark:text-purple-300': activity.type === 'notification'
+                  }
+                ]">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path v-if="activity.type === 'order'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                    <path v-else-if="activity.type === 'payment'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    <path v-else stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-medium text-gray-900 dark:text-white">
+                  {{ activity.description }}
+                </div>
+                <div class="mt-1 flex items-center gap-4">
+                  <span :class="[
+                    'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
+                    {
+                      'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200': activity.type === 'order',
+                      'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200': activity.type === 'payment',
+                      'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200': activity.type === 'notification'
+                    }
+                  ]">
+                    {{ activity.type }}
+                  </span>
+                  <time class="text-xs text-gray-500 dark:text-gray-400">
+                    {{ formatDate(activity.timestamp) }}
+                  </time>
+                </div>
+              </div>
+              <button class="flex-shrink-0 text-gray-400 hover:text-gray-500 dark:hover:text-gray-300">
+                <span class="sr-only">View details</span>
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div v-if="activities.length === 0" class="p-12 text-center">
+          <svg class="mx-auto h-12 w-12 text-gray-300 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">No activity yet</h3>
+          <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            New activities will appear here as they occur.
+          </p>
+        </div>
+      </div>
 
       <!-- Analytics Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -261,6 +467,10 @@ const props = defineProps({
   employeeInsights: Object,
   financialInsights: Object,
   operationalInsights: Object,
+  activities: {
+    type: Array,
+    default: () => []
+  },
   period: String
 });
 

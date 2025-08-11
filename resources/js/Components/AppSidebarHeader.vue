@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import Breadcrumbs from '@/components/Breadcrumbs.vue';
-import { SidebarTrigger } from '@/components/ui/sidebar';
-import CommandDialog from '@/components/ui/command/CommandDialog.vue';
-import CommandInput from '@/components/ui/command/CommandInput.vue';
-import CommandGroup from '@/components/ui/command/CommandGroup.vue';
-import CommandItem from '@/components/ui/command/CommandItem.vue';
+import Breadcrumbs from '@/Components/Breadcrumbs.vue';
+import { SidebarTrigger } from '@/Components/ui/sidebar';
+import CommandDialog from '@/Components/ui/command/CommandDialog.vue';
+import CommandInput from '@/Components/ui/command/CommandInput.vue';
+import CommandGroup from '@/Components/ui/command/CommandGroup.vue';
+import CommandItem from '@/Components/ui/command/CommandItem.vue';
 import { ref, onMounted, onUnmounted } from 'vue';
 import { Inertia } from '@inertiajs/inertia';
 // import type { BreadcrumbItemType } from '@/types';

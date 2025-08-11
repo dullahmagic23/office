@@ -1,5 +1,5 @@
 <script setup>
-import DocumentManager from '@/components/DocumentManager.vue';
+import DocumentManager from '@/Components/DocumentManager.vue';
 
 const props = defineProps({
   type: String,

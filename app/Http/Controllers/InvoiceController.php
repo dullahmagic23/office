@@ -8,8 +8,10 @@ use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\Company;
 use App\Models\Activity;
+use App\Models\Employee;
 use App\Models\Message;
 use App\Services\SmsGatewayService;
+use App\Notifications\InvoiceCreated;
 
 class InvoiceController extends Controller
 {
@@ -52,12 +54,22 @@ class InvoiceController extends Controller
         // Optionally send SMS notification
         if ($invoice->status === 'sent') {
             $client = $invoice->order->client;
+            $managers =  Employee::where('role', 'Manager')->get();
+            $managers_phone_numbers = $managers->pluck('phone')->toArray();
+            $manager_message = "A new invoice #{$invoice->invoice_number} has been created for client {$client->name}. Amount: {$invoice->amount}, Due date: {$invoice->due_date}.\n";
             $invoice_message = "Your invoice #{$invoice->invoice_number} of amount {$invoice->amount} has been created. Due date: {$invoice->due_date}.\n";
             $invoice_message .= "You can view it in your client portal.\n";
             $invoice_message .= "Thank you for your business!\n";
             $invoice_message .= "ROYAL TECH SERVICES";
             try{
+                //Notify the client
                 $message = $smsGateway->send([$client->phone], $invoice_message);
+                //Notify the managers
+                $smsGateway->send($managers_phone_numbers, $manager_message);
+                //Issue in app notification to the managers
+                foreach ($managers as $manager) {
+                    $manager->notify(new InvoiceCreated($invoice));
+                }
             } catch(\Exception $e){
 
             }
@@ -136,7 +148,7 @@ class InvoiceController extends Controller
         $company = Company::first();
         $data = compact('invoice', 'client', 'services', 'payments', 'amountPaid', 'amountDue', 'company');
         if ($request->query('pdf')) {
-            $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('invoices.print', $data);
+            $pdf = Pdf::loadView('invoices.print', $data);
             return $pdf->download('invoice_'.$invoice->invoice_number.'.pdf');
         }
         return view('invoices.print', $data);

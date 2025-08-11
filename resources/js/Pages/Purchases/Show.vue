@@ -155,7 +155,7 @@
 
 <script setup>
 import { Link } from '@inertiajs/vue3';
-import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { formatTZS } from '@/utils.js';
 
 const props = defineProps({

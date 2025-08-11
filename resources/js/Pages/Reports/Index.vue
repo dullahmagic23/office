@@ -51,7 +51,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.vue';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { formatTZS } from '@/utils.js';
 import Chart from 'chart.js/auto';
 import { Head } from '@inertiajs/vue3';

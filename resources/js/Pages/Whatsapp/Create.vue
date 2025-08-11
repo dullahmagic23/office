@@ -1,11 +1,11 @@
 <script setup>
 import { ref } from 'vue'
 import { useForm } from '@inertiajs/vue3'
-import AuthenticatedLayout from '@/layouts/AuthenticatedLayout.vue'
-import TextInput from '@/components/TextInput.vue'
-import Notification from '@/components/Notification.vue'
-import Input from '@/components/ui/input/Input.vue'
-import Textarea from '@/components/ui/textarea/Textarea.vue'
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue'
+import TextInput from '@/Components/TextInput.vue'
+import Notification from '@/Components/Notification.vue'
+import Input from '@/Components/ui/input/Input.vue'
+import Textarea from '@/Components/ui/textarea/Textarea.vue'
 
 const form = useForm({
     phone: '',
